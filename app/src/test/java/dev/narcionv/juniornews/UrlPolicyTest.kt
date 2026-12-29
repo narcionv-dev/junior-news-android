@@ -42,6 +42,10 @@ class UrlPolicyTest {
         assertEquals(Route.BLOCK, UrlPolicy.classify("mailto:someone@example.com"))
         assertEquals(Route.BLOCK, UrlPolicy.classify("about:blank"))
         assertEquals(Route.BLOCK, UrlPolicy.classify("https://[broken-url"))
-        assertEquals(Route.BLOCK, UrlPolicy.classify("https://narcionv-dev.github.io/junior-news-web/%2e%2e/ai-office/"))
+        // 인코딩된 .. 경로로 /junior-news-web 밖으로 나가는 주소는 앱 안에서 열지 않고 기본 브라우저로 보낸다.
+        assertEquals(
+            Route.EXTERNAL,
+            UrlPolicy.classify("https://narcionv-dev.github.io/junior-news-web/%2e%2e/ai-office/")
+        )
     }
 }
